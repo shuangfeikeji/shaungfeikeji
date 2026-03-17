@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极简展示网页</title>
+    <style>
+        /* 全局重置：消除默认边距，统一盒模型 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 页脚贴底核心布局 */
+        html, body {
+            height: 100%;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 页面容器：控制整体宽度，居中显示 + 自动填充剩余空间 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            overflow: auto;
+        }
+
+        /* 标题样式：突出重点 */
+        .main-title {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        /* 图片展示区：自适应布局 */
+        .image-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        /* 单张图片样式：强制铺满容器，不裁剪关键区域 */
+        .image-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            /* 核心：固定图片容器比例（推荐16:9，适配大部分图片） */
+            aspect-ratio: 16/9;
+            position: relative;
+        }
+        .image-item:hover {
+            transform: translateY(-5px);
+        }
+        /* 图片强制铺满容器 */
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            /* 铺满且尽可能显示完整（优先保留中心内容） */
+            object-fit: cover;
+            /* 图片居中显示，裁剪时只裁边缘 */
+            object-position: center;
+        }
+        /* 文字描述悬浮在图片底部 */
+        .image-desc {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            color: #fff;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+
+        /* 文字介绍区：行高舒适，易读 */
+        .text-section {
+            line-height: 3;
+            color: #333;
+            font-size: 20px;
+        }
+        .text-paragraph {
+            margin-bottom: 25px;
+            text-indent: 2em;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 25px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 2px solid #4CAF50;
+            width: 100%;
+        }
+        .social-links {
+            margin: 12px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .social-link.douyin:hover {
+            color: #fe2c55;
+        }
+        .social-link.xiaohongshu:hover {
+            color: #fe2c50;
+        }
+        .social-icon {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .footer-link {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 24px;
+                margin: 20px 0;
+            }
+            .image-item {
+                aspect-ratio: 4/3; /* 移动端调整为4:3，更适配手机屏幕 */
+            }
+            .image-desc {
+                font-size: 14px;
+                padding: 10px;
+            }
+            .text-paragraph {
+                text-indent: 1em;
+                font-size: 15px;
+            }
+            footer {
+                font-size: 13px;
+                padding: 20px 15px;
+            }
+            .social-links {
+                gap: 15px;
+            }
+            .social-icon {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面容器 -->
+    <div class="container">
+        <!-- 主标题 -->
+        <h1 class="main-title">我的展示页面</h1>
+
+        <!-- 图片展示区 -->
+        <div class="image-section">
+            <div class="image-item">
+                <img src="/img/banner6.jpg.jpg" alt="图片1描述">
+                <div class="image-desc">教室介绍</div>
+            </div>
+            <div class="image-item">
+                <img src="/img/banner10.jpg.jpg" alt="图片2描述">
+                <div class="image-desc">教室介绍</div>
+            </div>
+           <!-- <div class="image-item">
+                <img src="https://placeholder.pics/svg/600x400/CCCCCC/999999/图片3" alt="图片3描述">
+                <div class="image-desc">第三张图片的简短说明</div>
+            </div>-->
+        </div>
+
+        <!-- 文字介绍区 -->
+        <div class="text-section">
+            <p class="text-paragraph">✈️ 石家庄爽飞无人机 | 模拟飞行实训课堂</p>
+            <p class="text-paragraph">专业模拟飞行实训室里，学员们正手持专业控制器，紧盯大屏同步的飞行场景，在高度还原的虚拟环境中精准操控无人机。</p>
+            <p class="text-paragraph">这种安全高效的实训模式，让学员在零风险的前提下反复打磨起降、悬停、航线规划等核心技能，快速建立肌肉记忆与场景判断力，为后续实机飞行筑牢扎实基础，是成为专业飞手的关键一步。</p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div>© 2025 我的展示网页 | 联系方式：123-4567-8901</div>
+        <div class="social-links">
+            <a href="https://www.douyin.com/user/self?from_tab_name=main&modal_id=7616272237260405617" class="social-link douyin" target="_blank">
+                <span class="social-icon">📹</span>
+                <span>抖音</span>
+            </a>
+            <a href="你的小红书主页链接" class="social-link xiaohongshu" target="_blank">
+                <span class="social-icon">📕</span>
+                <span>小红书</span>
+            </a>
+        </div>
+        <div>
+            <a href="#" class="footer-link">关于我们</a>
+            <a href="#" class="footer-link">联系我们</a>
+            <a href="#" class="footer-link">隐私政策</a>
+        </div>
+    </footer>
+</body>
+</html>

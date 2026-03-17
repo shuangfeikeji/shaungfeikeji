@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用网站模板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: #ccc;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            height: 100px;
+        }
+		 /* LOGO容器：包含图片+文字 */
+		        .logo-wrapper {
+		            display: flex;
+		            align-items: center;
+		            gap: 50px; /* LOGO和文字的间距 */
+		            text-decoration: none; /* 去掉链接下划线 */   
+		        }
+		        /* LOGO图片样式 */
+		        .logo-img {
+		            height: 100px; /* LOGO高度 */
+		            width: auto;
+		            cursor: pointer;
+		        }
+		        /* LOGO右侧的描述文字 */
+		        .logo-text {
+		            color: blue;
+		            font-size: 40px;
+		            font-weight: 500;
+		            white-space: nowrap; /* 防止文字换行 */
+		        }
+		  .logo {
+		            height: 90px; /* LOGO高度，可根据需要调整 */
+		            width: auto; /* 宽度自适应，保持比例 */
+		            cursor: pointer; /* 鼠标悬浮变手型 */
+		        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            color: blue;
+            text-decoration: none;
+            font-size: 22px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+        /* 移动端菜单按钮 */
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* 横幅/首屏样式 */
+        .banner {
+            height: 50vh;
+            background: url("https://bpic.588ku.com/back_pic/19/03/26/23a0323477591c05a770ecb0c109b0e8.jpg") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        .banner-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+        }
+        .banner-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px #000;
+        }
+        .banner-btn {
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .banner-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* 内容板块样式 */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: #333;
+        }
+        /* 卡片布局 */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+      /* 卡片图片样式 - 完整显示版 */
+      .card-img {
+          width: 100%;
+          height: 200px; /* 卡片图片容器高度 */
+          object-fit: contain; /* 核心：完整显示图片，不裁剪，空白处填充 */
+          background-color: #f5f5f5; /* 图片周围空白处的背景色，可选 */
+          display: flex;
+          align-items: center;
+          justify-content: center; /* 让图片在容器中居中 */
+      }
+      
+      /* 如果用背景图方式（而非img标签），对应修改： */
+      .card:nth-child(1) .card-img {
+          background: url("你的卡片1图片路径") no-repeat center;
+          background-size: contain; /* 替换cover为contain，完整显示 */
+          background-color: #f5f5f5;
+      }
+      .card:nth-child(2) .card-img {
+          background: url("你的卡片2图片路径") no-repeat center;
+          background-size: contain;
+          background-color: #f5f5f5;
+      }
+      .card:nth-child(3) .card-img {
+          background: url("你的卡片3图片路径") no-repeat center;
+          background-size: contain;
+          background-color: #f5f5f5;
+      }
+        .card-content {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .card-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .card-btn:hover {
+            background-color: #4CAF50;
+        }
+		/* 新增3个卡片图片的样式，放在CSS任意位置（建议在.card-img下方） */
+		/* 卡片1的图片 */
+		.card:nth-child(1) .card-img {
+		    background: url("你的卡片1图片路径") no-repeat center;
+		    background-size: cover; /* 保证图片铺满容器，不拉伸 */
+		}
+		/* 卡片2的图片 */
+		.card:nth-child(2) .card-img {
+		    background: url("你的卡片2图片路径") no-repeat center;
+		    background-size: cover;
+		}
+		/* 卡片3的图片 */
+		.card:nth-child(3) .card-img {
+		    background: url("你的卡片3图片路径") no-repeat center;
+		    background-size: cover;
+		}
+
+        /* 联系我们板块 */
+        .contact {
+            background-color: #ddd;
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .contact-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .contact-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .contact-info {
+            margin-top: 20px;
+        }
+        .contact-info div {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+        /* 表单样式 */
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        .form-btn {
+            padding: 12px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        .form-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .footer-text {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #4CAF50;
+        }
+        .copyright {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 响应式适配（手机端） */
+        @media (max-width: 768px) {
+			.logo-text {
+			                display: none; /* 手机端隐藏文字，避免占空间 */
+			            }
+			            .nav-container {
+			                padding: 0 15px;
+			            }
+            .menu-btn {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: #333;
+                width: 100%;
+                height: calc(100vh - 70px);
+                padding: 20px;
+                transition: left 0.3s;
+            }
+            .nav-links li {
+                margin: 15px 0;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .banner-content p {
+                font-size: 18px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body> 
+    <!-- 导航栏 -->
+ <header>
+        <div class="nav-container">
+            <!-- LOGO容器：图片+文字，点击返回首页 -->
+            <a href="#home" class="logo-wrapper">
+                <!-- 替换为你的LOGO图片路径 -->
+                <img src="/img/banner16.jpg.jpg" alt="网站LOGO" class="logo-img">
+                <!-- 替换为你要添加的描述文字 -->
+                <span class="logo-text">爽飞无人机官网</span>
+            </a>
+            <div class="menu-btn" id="menuBtn">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#service">服务/产品</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 首屏横幅 -->
+    <section class="banner" id="home">
+        <div class="banner-content">
+            <h1>学无人机就来爽飞无人机培训基地</h1>
+            <!--<p>这里是副标题/简短描述，替换成你的文案</p>-->
+            <button class="banner-btn">立即了解</button>
+        </div>
+    </section>
+
+    <!-- 关于我们板块 -->
+    <section class="section" id="about">
+        <h2 class="section-title">关于我们</h2>
+        <div style="max-width: 800px; margin: 0 auto; line-height: 2;color: black;font-size: 22px">
+			<h3>公司简介</h3>
+			<p>石家庄市爽飞科技有限公司住所地为河北省石家庄市新华区，是经中国民用航空局管理平台批准的无人机驾驶员培训机构、中国航空器拥有者及驾驶员协会会员单位</p>
+			<h4>教学服务</h4>
+			<h5>师资优势</h5>
+			<p>持有CAAC超视距驾驶员执照和教员执照</p>
+			<p>参加培训和考核,掌握最新技术</p>
+			<h5>环境优势</h5>
+			<p>石家庄市爽飞6000平米区域,无信号干扰,满足学员基础飞行训练需求。多间理论教室,模拟教室,面积≥120㎡,配备多媒体设备、模拟器终端,为学员提供良好的学习环境,确保教学效果。
+			飞行训练场配备隔离网,确保学员在训练过程中的安全,预防意外事故发生。</p>
+			<h4>教学优势</h4>
+			<p>★实力雄厚,大品牌值得信赖!</p>
+			<p>★专业教练领航:资深无人机教员全程陪伴,一对一纠错指导,为你的成长保驾护航。</p>
+			<p>★理论实践一体化:摒弃枯燥理论灌输,课堂讲解与户外实操紧密衔接,随学随用。</p>
+			<p>★拥有多年无人机行业经验的资深教员以及持有民航局教员资质的专业老师。</p>
+			<p>★真机实战演练:提供充足飞行时长,让你在实战中积累经验。</p>
+			<!--<p>★1对1全程就业指导服务配备多型号无人机,</p>-->
+		
+           <!--<p>石家庄爽飞科技发展有限公司是专门从事无人机培训、校企合作业务的机构，
+           机构现有20余人的专职教研、教学团队，长期从事无人机行业应用技能培训、无人机操控员执照培训、师资培训、
+           教学资源开发、实验室/实训室建设等工作，致力于培养兼具无人机技术与行业应用技能符合各个行业需求的实用型无人机人才。</p>
+           <p>•20余人的专职教研，教学团队</p>
+           <p>•长期从事无人机行业应用技能培训，无人机操
+           控员执照培训</p>
+           ·<p>致力于培养兼具无人机技术与行业应用技能的
+           实用型无人机人才</p>-->
+            <!--<br>
+            <p>我们的愿景、使命、核心价值观等内容都可以放在这里，根据需要增减段落。</p>-->
+        </div>
+    </section>
+    <!-- 服务/产品板块 -->
+   <!-- 服务/产品板块 -->
+   <section class="section" id="service">
+       <h2 class="section-title">我们的服/产品</h2>
+       <div class="card-container">
+           <!-- 卡片1 -->
+           <div class="card">
+               <!-- 替换为你的卡片1图片路径 -->
+               <img src="/img/banner7.jpg.jpg" alt="产品1图片" class="card-img">
+               <div class="card-content">
+                   <h3 class="card-title">场地</h3>
+                   <!--<p class="card-text">这里是产品/服务的详细描述...</p>-->
+                   <a href="/detail1.html" class="card-btn">查看详情</a>
+               </div>
+           </div>
+           <!-- 卡片2 -->
+           <div class="card">
+               <!-- 替换为你的卡片2图片路径 -->
+               <img src="/img/banner12.jpg.jpg" alt="产品2图片" class="card-img">
+               <div class="card-content">
+                   <h3 class="card-title">教室</h3>
+                  <!-- <p class="card-text">这里是产品/服务的详细描述...</p>-->
+                   <a href="/detail2.html" class="card-btn">查看详情</a>
+               </div>
+           </div>
+           <!-- 卡片3 
+           <div class="card">-->
+               <!-- 替换为你的卡片3图片路径 
+               <img src="/img/banner7.jpg.jpg" alt="产品3图片" class="card-img">
+               <div class="card-content">
+                   <h3 class="card-title">场地</h3>-->
+                   <!--<p class="card-text">这里是产品/服务的详细描述...</p>
+                   <a href="/detaIL3.html" class="card-btn">查看详情</a>
+               </div>-->
+           </div>
+       </div>
+   </section>
+
+    <!-- 关于我们板块
+    <section class="section" id="about">
+        <h2 class="section-title">关于我们</h2>
+        <div style="max-width: 800px; margin: 0 auto; line-height: 1.8; color: #666; font-size: 16px;">
+            <p>这里替换成你的公司/个人介绍文字，可分段、可调整样式。</p>
+            <br>
+            <p>我们的愿景、使命、核心价值观等内容都可以放在这里，根据需要增减段落。</p>
+        </div>
+    </section> -->
+
+    <!-- 联系我们板块 -->
+    <section class="section contact" id="contact">
+        <h2 class="section-title">联系我们</h2>
+        <div class="contact-container">
+            <div class="contact-text">
+                <h3>随时为你解答疑问</h3>
+                <p>如果你有任何问题、建议或合作意向，欢迎通过以下方式联系我们，我们会尽快回复。</p>
+                <div class="contact-info">
+                    <div>📞 电话：15130201919      王老师</div>
+					<div>📞 电话：15130059975      高老师</div>
+                    <div>📧 邮箱：1249288701@qq.com</div>
+                    <div>📍 地址：石家庄市新华区友谊北大街与学府路交叉口西行100米农耕时代</div>
+					<div>
+					            <a href="http://shuangfeikeji.com" class="footer-link">关于我们</a>
+					            <a href="http://shuangfeikeji.com" class="footer-link">联系我们</a>
+					            <a href="http://shuangfeikeji.com" class="footer-link">隐私政策</a>
+					        </div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="你的姓名" required>
+                <input type="tel" placeholder="你的电话" required>
+                <input type="email" placeholder="你的邮箱" required>
+                <textarea placeholder="你的留言" required></textarea>
+                <button type="submit" class="form-btn">提交留言</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-text">关注我们的社交媒体，获取更多更新</div>
+        <ul class="footer-links">
+            <li><a href="#">微信</a></li>
+            <li><a href="#">微博</a></li>
+            <li><a href="https://www.douyin.com/user/self?from_tab_name=main&modal_id=7616272237260405617">抖音</a></li>
+            <li><a href="#">小红书</a></li>
+        </ul>
+        <div class="copyright">© 2026 爽飞科技有限公司 版权所有</div>
+		<div>
+    </footer>
+
+    <script>
+        // 移动端导航菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // 切换菜单图标（汉堡/叉号）
+            menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // 点击导航链接关闭移动端菜单
+        const navItems = document.querySelectorAll('.nav-links a');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.textContent = '☰';
+            });
+        });
+
+        // 平滑滚动（点击导航跳转到对应板块）
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70, // 减去导航栏高度
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 表单提交提示
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // 阻止默认提交
+            alert('留言提交成功！我们会尽快联系你。');
+            contactForm.reset(); // 重置表单
+        });
+    </script>
+</body>
+</html>
